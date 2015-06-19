@@ -1,17 +1,37 @@
 ## Motivation
+We are interested to represent the inputs and outputs of the models in FUSED-Wind with information about their 
+probability distribution and / or their uncertainty. The question that this extension proposal is trying to address is 
+how could we complement the I/O definition dictionary with those additional information.
+How this information is then taken into account by the component is not the focus of this discussion.
 
 ## Proposal
+The idea is that we would be extending the definition of a scalar value, e.g.
+
 ```yaml
 wind_speed:
     name:   wind_speed
-    desc:   wind speed
+    desc:   wind speed value
+    type:   float
+    value:  5.0
+    min:    4.0
+    max:    25.0
+    units:  m/s
+```
+
+to definitions about the variables that represent a distribution instead, e.g.
+
+```yaml
+wind_speed:
+    name:   wind_speed
+    desc:   wind speed distribution (truncated Weibull)
     type:   weibull
     A:      4.0
     k:      2.0
-    max:    25.0
     min:    4.0
-    mean:   None}
+    max:    25.0
+    units:  m/s
 ```
+
 
 wind_speed = {'name':'wind_speed',
               'desc':'wind speed distribution fit with parameter uncertainty',
