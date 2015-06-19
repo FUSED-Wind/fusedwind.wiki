@@ -1,3 +1,6 @@
+# Comments on this FWEP are welcomed on this issue:
+[Issue #76](https://github.com/FUSED-Wind/fusedwind/issues/76)
+
 ## Motivation
 We are interested to represent the inputs and outputs of the models in FUSED-Wind with information about their 
 probability distribution and / or their uncertainty. The question that this extension proposal is trying to address is 
