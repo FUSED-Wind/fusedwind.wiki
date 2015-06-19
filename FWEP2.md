@@ -1,5 +1,5 @@
 ## Comments
-Comment son this FWEP are welcomed on [Issue #76](https://github.com/FUSED-Wind/fusedwind/issues/76)
+Comments on this FWEP are welcomed on [Issue #76](https://github.com/FUSED-Wind/fusedwind/issues/76)
 
 ## Motivation
 We are interested to represent the inputs and outputs of the models in FUSED-Wind with information about their 
