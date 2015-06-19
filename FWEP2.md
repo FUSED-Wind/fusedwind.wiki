@@ -3,14 +3,14 @@
 ## Proposal
 ```yaml
 wind_speed:
-  name: wind_speed
-  desc: wind speed
-              'type':'weibull',
-              'A':4.0,
-              'k':2.0,
-              'max':25.0,
-              'min':4.0,
-              'mean': None}
+    name:   wind_speed
+    desc:   wind speed
+    type:   weibull
+    A:      4.0
+    k:      2.0
+    max:    25.0
+    min:    4.0
+    mean:   None}
 ```
 
 wind_speed = {'name':'wind_speed',
