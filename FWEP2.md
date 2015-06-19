@@ -56,17 +56,19 @@ wind_speed:
 * Beta...
 
 * Kernel Density Estimator
+
 ```yaml
     type: KDE
     value: array([])  # size:n*3 array, with n the number of normals centers
-``
+```
 
 * Gaussian process ?
+
 ```yaml
     type:       GP
     value:      array([])    # size:n*2 array, with n the number of points of the GP
     covariance: cubic   # type of covariance matrix used
-``
+```
 
 
 #### Additive uncertainty
@@ -74,7 +76,7 @@ The additive uncertainty can be represented as an overall distribution. In this 
 of wind direction measurement with an estimated overall uncertainty assumed to be normal.
 
 ```yaml
-wind_directions
+wind_directions:
     name:   wind_directions
     desc:   wind directions with measurement uncertainty
     type:   array
@@ -83,10 +85,7 @@ wind_directions
             type:   gaussian
             mean:   0.0
             sigma:  10.0
-``    
-
-
-
+```
 
 
 #### Distribution hyper-parameter uncertainty
@@ -116,7 +115,7 @@ Another way of describing the uncertainty of the fit would be to estimate the ov
 ![](http://mathurl.com/q7x3d2b.png)
 
 ```yaml
-wind_speed
+wind_speed:
     name:   wind_speed
     desc:   wind speed weibull distribution with overall fit uncertainty
     type:   weibull
@@ -135,7 +134,7 @@ data point in the measurement, due to a model uncertainty, or propagated uncerta
 another distribution (e.g. here a Kernel Density Estimator, KDE).
 
 ```yaml
-wind_speed
+wind_speed:
     name:   wind_speed
     desc:   wind speed weibull distribution with distribution dependent fit uncertainty
     type:   weibull
@@ -153,7 +152,7 @@ wind_speed
 Joint distribution combine several inputs together. For instance a wind rose combine wind speed and wind direction together
 
 ```yaml
-wind_rose
+wind_rose:
     name:   wind_rose
     desc:   local wind resource
     type:   binned_weibull
@@ -162,18 +161,18 @@ wind_rose
     wind_direction: cdf
     values: np.array([]),
     columns:['wind_direction', 'frequency', 'A', 'k']
-``
+```
 
 #### More complicated examples:
 A joint distribution with 4 dimensions built from the marginal distribution of each dimension and a copula correlating 
 them together
 
 ```yaml
-wind_atlas
+wind_atlas:
     name:   wind_atlas
-    desc:  joint distribution built from a Copula for U,D,TI,S. U.
-           U is a truncated Weibull, TI is a lognormal and D&S are KDEs.
-    dimensions:['wind_speed', 'wind_direction','TI','stability']
+    desc:   joint distribution built from a Copula for U,D,TI,S. U.
+            U is a truncated Weibull, TI is a lognormal and D&S are KDEs.
+    dimensions: ['wind_speed', 'wind_direction','TI','stability']
     type:   copula
     copula:
             type:           gaussian #gumble...
@@ -194,18 +193,18 @@ wind_atlas
                 sigma:  1.0
             stability:
                 type:   KDE
-                value:array([...]), #n*3 array, with 1 dimension, n the number of normals centers
+                value:  array([...]), #n*3 array, with 1 dimension, n the number of normals centers
 ```
 
 A joint 4-dimensional distribution built from a multi-dimensional KDE 
 
 ```yaml
-wind_atlas
+wind_atlas:
     name:   wind_atlas
     desc:   joint KDE distribution for U,D,TI,S with fixed gaussian uncertainty
     type:   KDE
     value:  array([...]), #d*n*3 array, with d nb dimensions, n the number of normals centers
-    dimensions:['wind_speed', 'wind_direction','TI','stability']
+    dimensions: ['wind_speed', 'wind_direction','TI','stability']
     uncertainty:
             type:       multivariate_gaussian
             mean:       [0.0,...],#list(4)
@@ -216,14 +215,14 @@ wind_atlas
 A joint 4-dimensional distribution built from a multi-dimensional KDE with an additional KDE to model its uncertainty
 
 ```yaml
-wind_atlas
+wind_atlas:
     name:   wind_atlas
     desc:   joint distribution for U,D,TI,S with a probability uncertainty function of the inputs
     type:   KDE
     value:  array([...]), #d*n*3 array, with d nb dimensions, n the number of normals centers
-    dimensions:['wind_speed', 'wind_direction','TI','stability']
+    dimensions:     ['wind_speed', 'wind_direction','TI','stability']
     uncertainty:
             type:   KDE
             value:  array([...]), #d*n*3 array, with d nb dimensions, n the number of normals centers
-            dimensions:['wind_speed', 'wind_direction','TI','stability']
-``    
+            dimensions: ['wind_speed', 'wind_direction','TI','stability']
+```
