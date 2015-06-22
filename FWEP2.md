@@ -115,7 +115,7 @@ wind_speed:
 
 #### Distribution additive uncertainty
 Another way of describing the uncertainty of the fit would be to estimate the overall error of the fit: 
-![](http://mathurl.com/q7x3d2b.png)
+![](http://mathurl.com/n9h4kc9.png)
 
 ```yaml
 wind_speed:
@@ -135,6 +135,7 @@ wind_speed:
 If for some reason we know that the uncertainty of the fit is higher for some region of the distribution (f.ex not enough
 data point in the measurement, due to a model uncertainty, or propagated uncertainty) we can represent that uncertainty using
 another distribution (e.g. here a Kernel Density Estimator, KDE).
+![](http://mathurl.com/njq7eod.png)
 
 ```yaml
 wind_speed:
