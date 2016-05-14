@@ -10,6 +10,15 @@ This section will described an extension to Fused-Wind for an improved structura
 
 The major aim of this discussion is to extend the fused-wind framework to describe the internal cross section geometry for cross section.
 
+Some guiding points:
+
+- Minimize the number of assumptions in writing code
+- Minimize the amount of coupling with other parts of the code
+- Each code unit should be comprehensive and focused.
+    - It should only focus on one task
+    - Do everything for that task and nothing more.
+    - Multiple simple objects is better than large complicated objects
+
 Here are the discussion points:
 
 1) The airfoil surface coordinate should go from 0 to 1 for the whole profile.
@@ -25,4 +34,4 @@ Here are the discussion points:
     3.1) The OML is generally well defined (the outer surface of the blade). It is the one geometric description that is used in both the structural and aerodynamic calculations.
     3.2) The internal geometry is purely structural, thus less constrained. Accordingly the description should be more open, flexible and extensible so users are free.
 
-3) There are two some-what opposite goals for 
+4) The cross section scheme
